@@ -1,0 +1,23 @@
+#include <stdio.h>
+
+float calcularMedia(float n1, float n2, float n3) {
+    return (n1 + n2 + n3) / 3.0;
+}
+
+void verificarSituacao(float media) {
+    if (media >= 7.0) {
+        printf("Situacao: Aprovado!\n");
+    } else {
+        printf("Situacao: Reprovado!\n");
+    }
+}
+
+int main() {
+    float a, b, c, med;
+    printf("Digite as tres notas: ");
+    scanf("%f %f %f", &a, &b, &c);
+    med = calcularMedia(a, b, c);
+    printf("Media: %.2f\n", med);
+    verificarSituacao(med);
+    return 0;
+}

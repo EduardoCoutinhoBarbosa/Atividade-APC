@@ -1,0 +1,89 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    int nums[12], contado[12] = {0};
+    int distintos[12], qtdOcorrencias[12], totalDistintos = 0;
+    int paresOcorr[12], qtdPares = 0;
+    char prodNomes[50][50];
+    float prodPrecos[50];
+    int totalProdutos = 0;
+    int i, j, k, cont, tempInt;
+    float tempFloat;
+    char tempNome[50];
+
+    for (i = 0; i < 12; i++) {
+        printf("Digite o %do numero: ", i + 1);
+        scanf("%d", &nums[i]);
+    }
+
+    // Conta ocorrencias de cada numero distinto
+    for (i = 0; i < 12; i++) {
+        if (contado[i] == 0) {
+            cont = 0;
+            for (j = 0; j < 12; j++) {
+                if (nums[i] == nums[j]) {
+                    cont++;
+                    contado[j] = 1;
+                }
+            }
+            distintos[totalDistintos] = nums[i];
+            qtdOcorrencias[totalDistintos] = cont;
+            totalDistintos++;
+
+            if (cont % 2 == 0) {
+                paresOcorr[qtdPares] = nums[i];
+                qtdPares++;
+            } else {
+                // Ocorrencia impar: cadastra essa quantidade de produtos
+                printf("\nNumero %d teve %d ocorrencias (impar). Cadastre %d produto(s):\n",
+                       nums[i], cont, cont);
+                for (k = 0; k < cont; k++) {
+                    printf("Nome do produto: ");
+                    scanf("%s", prodNomes[totalProdutos]);
+                    printf("Preco unitario: ");
+                    scanf("%f", &prodPrecos[totalProdutos]);
+                    totalProdutos++;
+                }
+            }
+        }
+    }
+
+    // Ordena vetor de ocorrencias pares em ordem DECRESCENTE
+    for (i = 0; i < qtdPares - 1; i++) {
+        for (j = i + 1; j < qtdPares; j++) {
+            if (paresOcorr[i] < paresOcorr[j]) {
+                tempInt = paresOcorr[i];
+                paresOcorr[i] = paresOcorr[j];
+                paresOcorr[j] = tempInt;
+            }
+        }
+    }
+
+    // Ordena produtos em ordem ALFABETICA
+    for (i = 0; i < totalProdutos - 1; i++) {
+        for (j = i + 1; j < totalProdutos; j++) {
+            if (strcmp(prodNomes[i], prodNomes[j]) > 0) {
+                strcpy(tempNome, prodNomes[i]);
+                strcpy(prodNomes[i], prodNomes[j]);
+                strcpy(prodNomes[j], tempNome);
+
+                tempFloat = prodPrecos[i];
+                prodPrecos[i] = prodPrecos[j];
+                prodPrecos[j] = tempFloat;
+            }
+        }
+    }
+
+    printf("\nNumeros com ocorrencias pares (ordem decrescente): ");
+    for (i = 0; i < qtdPares; i++) {
+        printf("%d ", paresOcorr[i]);
+    }
+
+    printf("\n\nProdutos cadastrados (ordem alfabetica):\n");
+    for (i = 0; i < totalProdutos; i++) {
+        printf("- %s: R$ %.2f\n", prodNomes[i], prodPrecos[i]);
+    }
+
+    return 0;
+}

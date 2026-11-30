@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+int calcularTotalEstoque(int estoque[], int tam) {
+    int i, soma = 0;
+    for (i = 0; i < tam; i++) {
+        soma = soma + estoque[i];
+    }
+    return soma;
+}
+
+int contarEstoqueBaixo(int estoque[], int tam) {
+    int i, cont = 0;
+    for (i = 0; i < tam; i++) {
+        if (estoque[i] < 5) {
+            cont++;
+        }
+    }
+    return cont;
+}
+
+int buscarProduto(int estoque[], int tam, int codigo) {
+    if (codigo >= 1 && codigo <= tam) {
+        return codigo - 1; // Converte codigo (1..8) para indice (0..7)
+    }
+    return -1; // Codigo inexistente
+}
+
+int main() {
+    int estoque[8], i, codigo, pos;
+    for (i = 0; i < 8; i++) {
+        printf("Quantidade do produto codigo %d: ", i + 1);
+        scanf("%d", &estoque[i]);
+    }
+    printf("\nTotal de itens no estoque: %d\n", calcularTotalEstoque(estoque, 8));
+    printf("Produtos com estoque baixo (<5): %d\n", contarEstoqueBaixo(estoque, 8));
+    printf("\nDigite o codigo do produto para buscar (1 a 8): ");
+    scanf("%d", &codigo);
+    pos = buscarProduto(estoque, 8, codigo);
+    if (pos != -1) {
+        printf("Produto encontrado no indice %d com %d unidades.\n", pos, estoque[pos]);
+    } else {
+        printf("Produto nao encontrado (-1).\n");
+    }
+    return 0;
+}

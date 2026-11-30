@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int ehPar(int num) {
+    if (num % 2 == 0) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+int main() {
+    int n;
+    printf("Digite um numero inteiro: ");
+    scanf("%d", &n);
+    if (ehPar(n) == 1) {
+        printf("%d eh PAR.\n", n);
+    } else {
+        printf("%d eh IMPAR.\n", n);
+    }
+    return 0;
+}

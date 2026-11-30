@@ -1,0 +1,14 @@
+#include <stdio.h>
+
+int calcularDobro(int n) {
+    return n * 2;
+}
+
+int main() {
+    int num, resultado;
+    printf("Digite um numero: ");
+    scanf("%d", &num);
+    resultado = calcularDobro(num);
+    printf("O dobro de %d eh: %d\n", num, resultado);
+    return 0;
+}
