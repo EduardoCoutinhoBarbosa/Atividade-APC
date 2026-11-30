@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+int main() {
+    int num, i, divisores;
+    char resp;
+    do {
+        printf("\nDigite um numero inteiro positivo: ");
+        scanf("%d", &num);
+        divisores = 0;
+        for (i = 1; i <= num; i++) {
+            if (num % i == 0) {
+                divisores++;
+            }
+        }
+        if (divisores == 2) {
+            printf("%d eh um numero PRIMO.\n", num);
+        } else {
+            printf("%d NAO eh primo.\n", num);
+        }
+        printf("Deseja testar outro numero (s/n)? ");
+        scanf(" %c", &resp);
+    } while (resp == 's' || resp == 'S');
+    return 0;
+}

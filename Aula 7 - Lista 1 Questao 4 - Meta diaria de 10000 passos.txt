@@ -1,0 +1,14 @@
+#include <stdio.h>
+
+int main() {
+    int passos, totalPassos = 0, horas = 0;
+    while (totalPassos < 10000) {
+        horas++; // Passou mais 1 hora
+        printf("Digite os passos dados na hora %d: ", horas);
+        scanf("%d", &passos);
+        totalPassos = totalPassos + passos;
+    }
+    printf("\nMeta atingida! Total de passos: %d\n", totalPassos);
+    printf("Horas necessarias: %d\n", horas);
+    return 0;
+}
