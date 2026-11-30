@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+int main() {
+    int vet[10], i, busca, cont = 0;
+    for (i = 0; i < 10; i++) {
+        printf("Digite o numero da posicao %d: ", i);
+        scanf("%d", &vet[i]);
+    }
+    printf("\nDigite um numero para pesquisar: ");
+    scanf("%d", &busca);
+    printf("Posicoes encontradas: ");
+    for (i = 0; i < 10; i++) {
+        if (vet[i] == busca) {
+            printf("%d ", i);
+            cont++;
+        }
+    }
+    if (cont > 0) {
+        printf("\nO numero %d foi encontrado %d vezes.\n", busca, cont);
+    } else {
+        printf("Nenhuma.\nO numero %d NAO foi encontrado.\n", busca);
+    }
+    return 0;
+}

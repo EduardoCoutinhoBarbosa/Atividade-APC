@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main() {
+    float notas[3][4];
+    int i, j;
+    for (i = 0; i < 3; i++) {
+        printf("\n--- Aluno %d ---\n", i + 1);
+        for (j = 0; j < 3; j++) {
+            printf("Digite a nota %d: ", j + 1);
+            scanf("%f", &notas[i][j]);
+        }
+        // Calcula a media e guarda na quarta coluna (indice 3)
+        notas[i][3] = (notas[i][0] + notas[i][1] + notas[i][2]) / 3.0;
+    }
+    printf("\nAluno\tNota1\tNota2\tNota3\tMedia\n");
+    for (i = 0; i < 3; i++) {
+        printf("Aluno%d\t%.1f\t%.1f\t%.1f\t%.1f\n",
+               i + 1, notas[i][0], notas[i][1], notas[i][2], notas[i][3]);
+    }
+    return 0;
+}

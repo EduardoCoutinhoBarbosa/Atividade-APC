@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+int main() {
+    int matriz[3][3] = {
+        {300, 5, 3},
+        {4, 10, 3},
+        {12, 337, 5}
+    };
+    int i, j;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            printf("%d", matriz[i][j]);
+            if (j < 2) {
+                printf("-"); // Coloca traco apenas entre os numeros da linha
+            }
+        }
+        printf("\n"); // Quebra linha ao terminar a linha da matriz
+    }
+    return 0;
+}

@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+int main() {
+    int num, i, fat = 1;
+    printf("Digite um numero entre 0 e 10: ");
+    scanf("%d", &num);
+    while (num < 0 || num > 10) {
+        printf("Valor invalido! Digite um numero entre 0 e 10: ");
+        scanf("%d", &num);
+    }
+    for (i = 1; i <= num; i++) {
+        fat = fat * i;
+    }
+    printf("%d! = %d\n", num, fat);
+    return 0;
+}
